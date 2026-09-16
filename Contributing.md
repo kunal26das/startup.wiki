@@ -16,12 +16,12 @@ The repository currently uses:
 | --- | --- | --- |
 | JDK | 21 | Make Java available to the wrapper; the build also requests a Java 21 toolchain. |
 | Gradle | 9.7.1 | Use the checked-in wrapper. |
-| Kotlin | 2.4.10 | Resolved by Gradle. |
+| Kotlin | 2.4.20 | Resolved by Gradle. |
 | Android Gradle Plugin | 9.4.0 | Resolved by Gradle. |
 | Android SDK platform | 37 | Install it and Platform-Tools through the Android SDK Manager. |
 
-Versions come from [the version catalog](https://github.com/kunal26das/startup/blob/v3.0.1/gradle/libs.versions.toml),
-[the wrapper configuration](https://github.com/kunal26das/startup/blob/v3.0.1/gradle/wrapper/gradle-wrapper.properties), and the module build scripts.
+Versions come from [the version catalog](https://github.com/kunal26das/startup/blob/v4.0.0/gradle/libs.versions.toml),
+[the wrapper configuration](https://github.com/kunal26das/startup/blob/v4.0.0/gradle/wrapper/gradle-wrapper.properties), and the module build scripts.
 Set `ANDROID_HOME` to your SDK directory, or add `sdk.dir=/absolute/path/to/your/sdk` to an untracked
 `local.properties` file. The project includes Android modules even when you are working on JVM code.
 Allow network access for the first build to download Gradle, dependencies, and target tooling.
@@ -87,7 +87,7 @@ Linking `linkDebugTestLinuxX64`, `linkDebugTestMingwX64`, or an Apple test binar
 not that its tests executed. Physical-device iOS execution needs device setup and signing beyond
 the simulator helper supplied here.
 
-[CI](https://github.com/kunal26das/startup/blob/v3.0.1/.github/workflows/build.yml) splits verification across macOS, Linux, and Windows. Match the
+[CI](https://github.com/kunal26das/startup/blob/v4.0.0/.github/workflows/build.yml) splits verification across macOS, Linux, and Windows. Match the
 relevant jobs when preparing a pull request; you are not expected to own every host. Include the
 commands you ran and note platforms you could not execute. Reports are under each module's
 `build/reports/tests` directory.
@@ -117,7 +117,7 @@ commands you ran and note platforms you could not execute. Reports are under eac
   containment rather than a fresh global log.
 - Document every public declaration with KDoc. Follow the existing convention of one top-level
   Kotlin declaration per file, with the filename matching the declaration. Keep required
-  `expect`/`actual` facade exceptions together as described in [CLAUDE.md](https://github.com/kunal26das/startup/blob/v3.0.1/CLAUDE.md#house-style).
+  `expect`/`actual` facade exceptions together as described in [CLAUDE.md](https://github.com/kunal26das/startup/blob/v4.0.0/CLAUDE.md#house-style).
 - Use KDoc for code documentation; avoid inline comments, block comments, and commented-out code.
   Keep source compilation free of new warnings.
 - Keep sample initializers compatible with AndroidX reflection: public no-argument constructors,
@@ -125,6 +125,34 @@ commands you ran and note platforms you could not execute. Reports are under eac
 - Update relevant documentation with API or behavior changes. Explain the resulting behavior and
   validation in the pull request. Release tagging and publishing are separate maintainer steps.
 
+## Maintain the website
+
+The [project website](https://kunal26das.github.io/startup/) is plain HTML, CSS, and JavaScript in
+`site/`. It needs no Gradle build, npm packages, or release credentials. Keep installation examples
+in sync with the README and preserve the bundled font's license when changing assets.
+
+From the repository root, validate the pages and preview them with Python 3.9 or newer and Node.js:
+
+```sh
+python3 scripts/check-site.py
+node --check site/site.js
+node --check site/theme.js
+python3 -m http.server 8000 --directory site
+```
+
+Open `http://localhost:8000/` and stop the server with Ctrl+C. On Windows, use `py -3` in place of
+`python3`. Check narrow and wide layouts, both color themes, keyboard navigation, and copy buttons.
+The validator checks HTML structure, duplicate IDs, local HTML anchors, and HTML/CSS asset paths;
+it does not fetch external links. Keep local URLs relative, or rooted at `/startup/` for deployment.
+Rooted `/startup/` URLs need a preview server mounted at that same path.
+
+[Website CI](https://github.com/kunal26das/startup/blob/v4.0.0/.github/workflows/pages.yml) validates pull requests without publishing them. Changes
+to `site/`, its validator, or the workflow deploy from `main` after validation. Maintainers can also
+run **Website** manually from the Actions tab with the `main` branch selected. Repository Settings
+→ Pages must use **GitHub Actions** as the source. The workflow uploads only `site/` and deploys to
+the `github-pages` environment; the Actions run links to the resulting deployment. Library releases
+remain independent of website deployment.
+
 ---
 
-Source: [CONTRIBUTING.md at v3.0.1](https://github.com/kunal26das/startup/blob/v3.0.1/CONTRIBUTING.md).
+Source: [CONTRIBUTING.md at v4.0.0](https://github.com/kunal26das/startup/blob/v4.0.0/CONTRIBUTING.md).

@@ -7,8 +7,10 @@ On Android, the library uses [AndroidX App Startup](https://developer.android.co
 directly through type aliases. On other platforms, it supplies a runtime with explicit registration,
 cached results, and cycle diagnostics. Initialization is sequential on the calling thread by default.
 
-[Quick start](https://github.com/kunal26das/startup/wiki/Home#quick-start) · [Android setup](https://github.com/kunal26das/startup/wiki/Android-Startup) · [Swift](https://github.com/kunal26das/startup/wiki/Swift-and-Objective-C) ·
-[Run the sample](https://github.com/kunal26das/startup/wiki/Run-the-Sample) · [Contribute](https://github.com/kunal26das/startup/wiki/Contributing) · [Changelog](https://github.com/kunal26das/startup/wiki/Changelog)
+[Website](https://kunal26das.github.io/startup/) · [Quick start](https://github.com/kunal26das/startup/wiki/Home#quick-start) ·
+[Android setup](https://github.com/kunal26das/startup/wiki/Android-Startup) · [Swift](https://github.com/kunal26das/startup/wiki/Swift-and-Objective-C) ·
+[Run the sample](https://github.com/kunal26das/startup/wiki/Run-the-Sample) · [Wiki](https://github.com/kunal26das/startup/wiki) ·
+[Contribute](https://github.com/kunal26das/startup/wiki/Contributing) · [Changelog](https://github.com/kunal26das/startup/wiki/Changelog)
 
 ## Installation
 
@@ -18,7 +20,7 @@ Add the dependency to your shared module's `build.gradle.kts`:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.kunal26das:startup:3.0.1")
+            implementation("io.github.kunal26das:startup:4.0.0")
         }
     }
 }
@@ -30,7 +32,7 @@ Use `api` plus framework `export(...)` when Swift needs these types; follow the
 
 | Requirement | Value |
 | --- | --- |
-| Kotlin compiler | 2.4 or newer; this repository builds with 2.4.10 |
+| Kotlin compiler | 2.4 or newer; this repository builds with 2.4.20 |
 | JVM bytecode target | 11 or newer, including Android consumers |
 | Android devices | API 21 or newer |
 | Android compile SDK | 34 or newer |
@@ -39,7 +41,7 @@ The Android artifact exposes `androidx.startup:startup-runtime` as an API depend
 two Android floors that dependency does: **`minSdk` 21** and **`minCompileSdk` 34**.
 The build checks these values against both AARs and the documentation.
 
-Dependency examples use **3.0.1**. See the [changelog](https://github.com/kunal26das/startup/wiki/Changelog) for fixes and the
+Dependency examples use **4.0.0**. See the [changelog](https://github.com/kunal26das/startup/wiki/Changelog) for fixes and the
 [migration guide](https://github.com/kunal26das/startup/wiki/Migration-Guide) for behavior changes when upgrading.
 
 ## Quick start
@@ -274,8 +276,8 @@ library's `StartupException`. See [diagnostics](https://github.com/kunal26das/st
 
 ## License
 
-[Apache-2.0](https://github.com/kunal26das/startup/blob/v3.0.1/LICENSE).
+[Apache-2.0](https://github.com/kunal26das/startup/blob/v4.0.0/LICENSE).
 
 ---
 
-Source: [README.md at v3.0.1](https://github.com/kunal26das/startup/blob/v3.0.1/README.md).
+Source: [README.md at v4.0.0](https://github.com/kunal26das/startup/blob/v4.0.0/README.md).
