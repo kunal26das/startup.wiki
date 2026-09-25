@@ -130,14 +130,14 @@ than the logged initialization order. Crash reporter names vary by target: `JvmC
 
 | File or directory | What it demonstrates |
 | --- | --- |
-| [SampleStartup.kt](https://github.com/kunal26das/startup/blob/v4.0.0/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/SampleStartup.kt) | The shared manifest and typed component reads. |
-| [AnalyticsInitializer.kt](https://github.com/kunal26das/startup/blob/v4.0.0/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/AnalyticsInitializer.kt) | An initializer written once for every platform. |
-| [CrashReportingInitializer.kt](https://github.com/kunal26das/startup/blob/v4.0.0/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/CrashReportingInitializer.kt) | An `expect` initializer with platform-specific implementations. |
-| [RuntimeInfoInitializer.kt](https://github.com/kunal26das/startup/blob/v4.0.0/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/RuntimeInfoInitializer.kt) | An `expect` initializer extending `BaseInitializer`. |
-| [SampleReport.kt](https://github.com/kunal26das/startup/blob/v4.0.0/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/SampleReport.kt) | The report shared by every entrypoint. |
-| [AndroidManifest.xml](https://github.com/kunal26das/startup/blob/v4.0.0/sample/src/androidMain/AndroidManifest.xml) | Eager discovery through AndroidX's provider. |
-| [androidApp](https://github.com/kunal26das/startup/tree/v4.0.0/androidApp) | The Android application that consumes the sample library. |
-| [consoleMain](https://github.com/kunal26das/startup/tree/v4.0.0/sample/src/consoleMain) and [iosMain](https://github.com/kunal26das/startup/tree/v4.0.0/sample/src/iosMain) | Console and UIKit entrypoints. |
+| [SampleStartup.kt](https://github.com/kunal26das/startup/blob/v4.0.1/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/SampleStartup.kt) | The shared manifest and typed component reads. |
+| [AnalyticsInitializer.kt](https://github.com/kunal26das/startup/blob/v4.0.1/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/AnalyticsInitializer.kt) | An initializer written once for every platform. |
+| [CrashReportingInitializer.kt](https://github.com/kunal26das/startup/blob/v4.0.1/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/CrashReportingInitializer.kt) | An `expect` initializer with platform-specific implementations. |
+| [RuntimeInfoInitializer.kt](https://github.com/kunal26das/startup/blob/v4.0.1/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/RuntimeInfoInitializer.kt) | An `expect` initializer extending `BaseInitializer`. |
+| [SampleReport.kt](https://github.com/kunal26das/startup/blob/v4.0.1/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/SampleReport.kt) | The report shared by every entrypoint. |
+| [AndroidManifest.xml](https://github.com/kunal26das/startup/blob/v4.0.1/sample/src/androidMain/AndroidManifest.xml) | Eager discovery through AndroidX's provider. |
+| [androidApp](https://github.com/kunal26das/startup/tree/v4.0.1/androidApp) | The Android application that consumes the sample library. |
+| [consoleMain](https://github.com/kunal26das/startup/tree/v4.0.1/sample/src/consoleMain) and [iosMain](https://github.com/kunal26das/startup/tree/v4.0.1/sample/src/iosMain) | Console and UIKit entrypoints. |
 
 When adding an eager sample component, update both the shared manifest and Android XML. Keep
 initializers constructible through a public no-argument constructor so AndroidX can create them.
@@ -145,4 +145,4 @@ See [Contributing](https://github.com/kunal26das/startup/wiki/Contributing) for 
 
 ---
 
-Source: [sample/README.md at v4.0.0](https://github.com/kunal26das/startup/blob/v4.0.0/sample/README.md).
+Source: [sample/README.md at v4.0.1](https://github.com/kunal26das/startup/blob/v4.0.1/sample/README.md).

@@ -37,7 +37,7 @@ no-argument constructor, including platform `actual` classes. An `object` or a c
 requires an injected client cannot be created by AndroidX. Obtain platform data from `create(context)`
 and services from declared dependencies. See [platform-specific initializers](https://github.com/kunal26das/startup/wiki/Platform-Specific-Initializers).
 
-The [sample manifest](https://github.com/kunal26das/startup/blob/v4.0.0/sample/src/androidMain/AndroidManifest.xml) is a complete working example.
+The [sample manifest](https://github.com/kunal26das/startup/blob/v4.0.1/sample/src/androidMain/AndroidManifest.xml) is a complete working example.
 
 ## Manual startup and lazy access
 
@@ -163,10 +163,10 @@ other AndroidX initializers, define which ones this parity check owns, or inspec
 as well. Account explicitly for XML-only initializers and merger removals instead of silently ignoring
 a shared eager registration.
 
-The repository's [parity test](https://github.com/kunal26das/startup/blob/v4.0.0/sample/src/androidHostTest/kotlin/io/github/kunal26das/startup/sample/AndroidManifestParityTest.kt)
+The repository's [parity test](https://github.com/kunal26das/startup/blob/v4.0.1/sample/src/androidHostTest/kotlin/io/github/kunal26das/startup/sample/AndroidManifestParityTest.kt)
 uses a smaller parser for its dedicated sample manifest. To verify your own check, temporarily remove
 an eager metadata entry, confirm the test fails, restore it, and confirm the test passes again.
 
 ---
 
-Source: [docs/android.md at v4.0.0](https://github.com/kunal26das/startup/blob/v4.0.0/docs/android.md).
+Source: [docs/android.md at v4.0.1](https://github.com/kunal26das/startup/blob/v4.0.1/docs/android.md).
