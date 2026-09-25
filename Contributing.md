@@ -20,8 +20,8 @@ The repository currently uses:
 | Android Gradle Plugin | 9.4.1 | Resolved by Gradle. |
 | Android SDK platform | 37 | Install it and Platform-Tools through the Android SDK Manager. |
 
-Versions come from [the version catalog](https://github.com/kunal26das/startup/blob/v4.0.1/gradle/libs.versions.toml),
-[the wrapper configuration](https://github.com/kunal26das/startup/blob/v4.0.1/gradle/wrapper/gradle-wrapper.properties), and the module build scripts.
+Versions come from [the version catalog](https://github.com/kunal26das/startup/blob/v4.0.2/gradle/libs.versions.toml),
+[the wrapper configuration](https://github.com/kunal26das/startup/blob/v4.0.2/gradle/wrapper/gradle-wrapper.properties), and the module build scripts.
 Set `ANDROID_HOME` to your SDK directory, or add `sdk.dir=/absolute/path/to/your/sdk` to an untracked
 `local.properties` file. The project includes Android modules even when you are working on JVM code.
 Allow network access for the first build to download Gradle, dependencies, and target tooling.
@@ -87,7 +87,7 @@ Linking `linkDebugTestLinuxX64`, `linkDebugTestMingwX64`, or an Apple test binar
 not that its tests executed. Physical-device iOS execution needs device setup and signing beyond
 the simulator helper supplied here.
 
-[CI](https://github.com/kunal26das/startup/blob/v4.0.1/.github/workflows/build.yml) splits verification across macOS, Linux, and Windows. Match the
+[CI](https://github.com/kunal26das/startup/blob/v4.0.2/.github/workflows/build.yml) splits verification across macOS, Linux, and Windows. Match the
 relevant jobs when preparing a pull request; you are not expected to own every host. Include the
 commands you ran and note platforms you could not execute. Reports are under each module's
 `build/reports/tests` directory.
@@ -100,10 +100,12 @@ commands you ran and note platforms you could not execute. Reports are under eac
 | `startup/src/androidMain` | AndroidX aliases and Android-specific bridges. |
 | `startup/src/nonAndroidMain` | The runtime shared by the other targets. |
 | `startup/src/{desktop,native,js,wasmJs}Main` | Locks, thread state, and blocking support. |
-| `startup/src/{apple,linux,mingw}Main` | Native platform helpers. |
+| `startup/src/{apple,linux,mingw}Main` | The pthread mutex behind the native lock. |
 | `startup/src/commonTest` | Shared planner, manifest, and task tests. |
 | `startup/src/nonAndroidTest` | Runtime tests shared by non-Android targets. |
 | `startup/src/desktopTest` | Threading, coroutine, and concurrency regression tests. |
+| `startup/src/nativeTest` | Contention and wave-task refusal tests for the native lock. |
+| `startup/src/linuxTest` | The CPU-time check that a thread waiting for the native lock parks. |
 | `startup/src/androidHostTest` | Android bytecode and interface contracts. |
 | `sample/` | Consumer examples, platform entrypoints, and sample tests. |
 | `androidApp/` | The launchable Android app that consumes `sample`. |
@@ -113,11 +115,12 @@ commands you ran and note platforms you could not execute. Reports are under eac
 - Add a regression test for a behavior fix, exercising the failure and the intended result. Prefer
   tests of observable behavior over tests that mirror implementation details.
 - Put portable tests in the shared test source set that can run them; keep thread-dependent tests
-  in `desktopTest`. When testing the sample's process-wide singleton, assert relative order or
+  in `desktopTest`, or in `nativeTest` when they exercise the Kotlin/Native lock. When testing the
+  sample's process-wide singleton, assert relative order or
   containment rather than a fresh global log.
 - Document every public declaration with KDoc. Follow the existing convention of one top-level
   Kotlin declaration per file, with the filename matching the declaration. Keep required
-  `expect`/`actual` facade exceptions together as described in [CLAUDE.md](https://github.com/kunal26das/startup/blob/v4.0.1/CLAUDE.md#house-style).
+  `expect`/`actual` facade exceptions together as described in [CLAUDE.md](https://github.com/kunal26das/startup/blob/v4.0.2/CLAUDE.md#house-style).
 - Use KDoc for code documentation; avoid inline comments, block comments, and commented-out code.
   Keep source compilation free of new warnings.
 - Keep sample initializers compatible with AndroidX reflection: public no-argument constructors,
@@ -146,7 +149,7 @@ The validator checks HTML structure, duplicate IDs, local HTML anchors, and HTML
 it does not fetch external links. Keep local URLs relative, or rooted at `/startup/` for deployment.
 Rooted `/startup/` URLs need a preview server mounted at that same path.
 
-[Website CI](https://github.com/kunal26das/startup/blob/v4.0.1/.github/workflows/pages.yml) validates pull requests without publishing them. Changes
+[Website CI](https://github.com/kunal26das/startup/blob/v4.0.2/.github/workflows/pages.yml) validates pull requests without publishing them. Changes
 to `site/`, its validator, or the workflow deploy from `main` after validation. Maintainers can also
 run **Website** manually from the Actions tab with the `main` branch selected. Repository Settings
 → Pages must use **GitHub Actions** as the source. The workflow uploads only `site/` and deploys to
@@ -155,4 +158,4 @@ remain independent of website deployment.
 
 ---
 
-Source: [CONTRIBUTING.md at v4.0.1](https://github.com/kunal26das/startup/blob/v4.0.1/CONTRIBUTING.md).
+Source: [CONTRIBUTING.md at v4.0.2](https://github.com/kunal26das/startup/blob/v4.0.2/CONTRIBUTING.md).

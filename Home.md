@@ -20,7 +20,7 @@ Add the dependency to your shared module's `build.gradle.kts`:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.kunal26das:startup:4.0.1")
+            implementation("io.github.kunal26das:startup:4.0.2")
         }
     }
 }
@@ -41,7 +41,7 @@ The Android artifact exposes `androidx.startup:startup-runtime` as an API depend
 two Android floors that dependency does: **`minSdk` 21** and **`minCompileSdk` 34**.
 The build checks these values against both AARs and the documentation.
 
-Dependency examples use **4.0.1**. See the [changelog](https://github.com/kunal26das/startup/wiki/Changelog) for fixes and the
+Dependency examples use **4.0.2**. See the [changelog](https://github.com/kunal26das/startup/wiki/Changelog) for fixes and the
 [migration guide](https://github.com/kunal26das/startup/wiki/Migration-Guide) for behavior changes when upgrading.
 
 ## Quick start
@@ -276,8 +276,8 @@ library's `StartupException`. See [diagnostics](https://github.com/kunal26das/st
 
 ## License
 
-[Apache-2.0](https://github.com/kunal26das/startup/blob/v4.0.1/LICENSE).
+[Apache-2.0](https://github.com/kunal26das/startup/blob/v4.0.2/LICENSE).
 
 ---
 
-Source: [README.md at v4.0.1](https://github.com/kunal26das/startup/blob/v4.0.1/README.md).
+Source: [README.md at v4.0.2](https://github.com/kunal26das/startup/blob/v4.0.2/README.md).
