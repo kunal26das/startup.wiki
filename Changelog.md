@@ -3,6 +3,25 @@
 Migration instructions are in the [migration guide](https://github.com/kunal26das/startup/wiki/Migration-Guide). Dependency coordinates are
 in the [installation guide](https://github.com/kunal26das/startup/wiki/Home#installation).
 
+## 4.0.3 — 2026-10-09
+
+The public Kotlin and Swift APIs, startup behavior, and consumer requirements are unchanged from
+4.0.2. No application API migration is required.
+
+### Changed
+
+- Update the Gradle wrapper from 9.7.1 to 9.8.0, including the upstream wrapper JAR and Windows
+  launcher updates.
+- Update installation examples and the contributor setup guide for this release.
+- Normalize the tracked Windows launcher's line endings to match `.gitattributes`, keeping fresh
+  checkouts clean while preserving CRLF on disk.
+
+### Fixed
+
+- Let the Gradle daemon use any installed Java 21 distribution. Requiring a JetBrains runtime
+  through stale download URLs prevented CI from using its installed Temurin JDK and failed before
+  the build started.
+
 ## 4.0.2 — 2026-09-25
 
 The public Kotlin and Swift APIs are unchanged from 4.0.1. The non-Android runtime changes which
@@ -118,4 +137,4 @@ The public Kotlin and Swift APIs and startup behavior are unchanged from 3.0.1.
 
 ---
 
-Source: [CHANGELOG.md at v4.0.2](https://github.com/kunal26das/startup/blob/v4.0.2/CHANGELOG.md).
+Source: [CHANGELOG.md at v4.0.3](https://github.com/kunal26das/startup/blob/v4.0.3/CHANGELOG.md).
