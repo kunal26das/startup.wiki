@@ -3,7 +3,7 @@
 Export `startup` from your Kotlin framework, then use its explicit-key API from Swift.
 The examples below use a framework named `Shared`; replace that import with your framework name.
 
-Dependency examples use **4.0.3**, which includes the task failure fixes described under
+Dependency examples use **4.0.4**, which includes the task failure fixes described under
 [Failures and versions](https://github.com/kunal26das/startup/wiki/Swift-and-Objective-C#failures-and-versions).
 For installation and shared Kotlin initializers, see the [quick start](https://github.com/kunal26das/startup/wiki/Home).
 
@@ -14,12 +14,12 @@ Add both `api` and `export` to your Kotlin Multiplatform module's `build.gradle.
 ```kotlin
 kotlin {
     sourceSets.commonMain.dependencies {
-        api("io.github.kunal26das:startup:4.0.3")
+        api("io.github.kunal26das:startup:4.0.4")
     }
     listOf(iosArm64(), iosSimulatorArm64(), iosX64()).forEach { target ->
         target.binaries.framework {
             baseName = "Shared"
-            export("io.github.kunal26das:startup:4.0.3")
+            export("io.github.kunal26das:startup:4.0.4")
         }
     }
 }
@@ -29,7 +29,7 @@ Adapt this to the targets your project already declares rather than declaring th
 second time. `implementation` alone is sufficient for Kotlin callers but does not export the
 complete Swift API. `export` requires the dependency to be declared with `api`.
 
-The repository's [sample build](https://github.com/kunal26das/startup/blob/v4.0.3/sample/build.gradle.kts) creates both an exported framework
+The repository's [sample build](https://github.com/kunal26das/startup/blob/v4.0.4/sample/build.gradle.kts) creates both an exported framework
 and one without export so their generated APIs can be compared.
 
 ## Define, register, and read a Swift initializer
@@ -215,7 +215,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 kotlin {
     targets.withType<KotlinNativeTarget>().configureEach {
         binaries.withType<Framework>().configureEach {
-            export("io.github.kunal26das:startup:4.0.3")
+            export("io.github.kunal26das:startup:4.0.4")
         }
     }
 }
@@ -240,7 +240,7 @@ these names:
 
 `:startup:checkObjCExport` checks callable API signatures and error parameters.
 `:sample:checkConsumerObjCExport` compares the exported and unexported consumer headers.
-The [sample build](https://github.com/kunal26das/startup/blob/v4.0.3/sample/build.gradle.kts) contains the fixture configuration.
+The [sample build](https://github.com/kunal26das/startup/blob/v4.0.4/sample/build.gradle.kts) contains the fixture configuration.
 
 ## Objective-C spellings
 
@@ -283,4 +283,4 @@ void BootSample(void) {
 
 ---
 
-Source: [docs/swift.md at v4.0.3](https://github.com/kunal26das/startup/blob/v4.0.3/docs/swift.md).
+Source: [docs/swift.md at v4.0.4](https://github.com/kunal26das/startup/blob/v4.0.4/docs/swift.md).

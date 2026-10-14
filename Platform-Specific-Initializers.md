@@ -86,9 +86,9 @@ val platformManifest = StartupManifest {
 
 Install this manifest as described in the [quick start](https://github.com/kunal26das/startup/wiki/Home). For a complete repository
 example, see the sample's
-[shared RuntimeInfoInitializer](https://github.com/kunal26das/startup/blob/v4.0.3/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/RuntimeInfoInitializer.kt),
-[Android implementation](https://github.com/kunal26das/startup/blob/v4.0.3/sample/src/androidMain/kotlin/io/github/kunal26das/startup/sample/RuntimeInfoInitializer.kt),
-and [non-Android implementation](https://github.com/kunal26das/startup/blob/v4.0.3/sample/src/nonAndroidMain/kotlin/io/github/kunal26das/startup/sample/RuntimeInfoInitializer.kt).
+[shared RuntimeInfoInitializer](https://github.com/kunal26das/startup/blob/v4.0.4/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/RuntimeInfoInitializer.kt),
+[Android implementation](https://github.com/kunal26das/startup/blob/v4.0.4/sample/src/androidMain/kotlin/io/github/kunal26das/startup/sample/RuntimeInfoInitializer.kt),
+and [non-Android implementation](https://github.com/kunal26das/startup/blob/v4.0.4/sample/src/nonAndroidMain/kotlin/io/github/kunal26das/startup/sample/RuntimeInfoInitializer.kt).
 The sample defines its own `nonAndroidMain` source set to share one implementation across all
 non-Android targets.
 
@@ -133,9 +133,9 @@ implement both methods with `actual override`. Return the keys of the components
 `create` from `dependencies()`.
 
 The sample's
-[CrashReportingInitializer declaration](https://github.com/kunal26das/startup/blob/v4.0.3/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/CrashReportingInitializer.kt)
-and its [Android](https://github.com/kunal26das/startup/blob/v4.0.3/sample/src/androidMain/kotlin/io/github/kunal26das/startup/sample/CrashReportingInitializer.kt)
-and [non-Android](https://github.com/kunal26das/startup/blob/v4.0.3/sample/src/nonAndroidMain/kotlin/io/github/kunal26das/startup/sample/CrashReportingInitializer.kt)
+[CrashReportingInitializer declaration](https://github.com/kunal26das/startup/blob/v4.0.4/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/CrashReportingInitializer.kt)
+and its [Android](https://github.com/kunal26das/startup/blob/v4.0.4/sample/src/androidMain/kotlin/io/github/kunal26das/startup/sample/CrashReportingInitializer.kt)
+and [non-Android](https://github.com/kunal26das/startup/blob/v4.0.4/sample/src/nonAndroidMain/kotlin/io/github/kunal26das/startup/sample/CrashReportingInitializer.kt)
 implementations show a reporter that declares and reads a logger dependency.
 
 ## Keep Android construction compatible
@@ -214,11 +214,11 @@ overloads.
 An entire initializer does not need to be `expect` just to obtain a platform name or SDK setting.
 Keep one shared initializer and put the varying value or operation behind a smaller `expect`
 declaration. The sample's
-[Platform declaration](https://github.com/kunal26das/startup/blob/v4.0.3/sample/src/nonAndroidMain/kotlin/io/github/kunal26das/startup/sample/Platform.kt)
-and [Apple implementation](https://github.com/kunal26das/startup/blob/v4.0.3/sample/src/appleMain/kotlin/io/github/kunal26das/startup/sample/Platform.kt)
+[Platform declaration](https://github.com/kunal26das/startup/blob/v4.0.4/sample/src/nonAndroidMain/kotlin/io/github/kunal26das/startup/sample/Platform.kt)
+and [Apple implementation](https://github.com/kunal26das/startup/blob/v4.0.4/sample/src/appleMain/kotlin/io/github/kunal26das/startup/sample/Platform.kt)
 demonstrate this approach. An `expect` can live in an intermediate source set, so targets that
 do not need it need not see it.
 
 ---
 
-Source: [docs/platform-initializers.md at v4.0.3](https://github.com/kunal26das/startup/blob/v4.0.3/docs/platform-initializers.md).
+Source: [docs/platform-initializers.md at v4.0.4](https://github.com/kunal26das/startup/blob/v4.0.4/docs/platform-initializers.md).
