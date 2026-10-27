@@ -191,7 +191,7 @@ Replace the eight APIs deprecated in 1.1.0 and removed in 2.0.0:
 
 The retained manifest exposes `components`, `eagerComponents`, `isEager(key)`, and `key in manifest`.
 For recorded initialization order, see the sample's
-[report implementation](https://github.com/kunal26das/startup/blob/v4.0.4/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/SampleReport.kt).
+[report implementation](https://github.com/kunal26das/startup/blob/v4.0.5/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/SampleReport.kt).
 
 Android still uses its XML manifest as the startup registry. Follow the [Android guide](https://github.com/kunal26das/startup/wiki/Android-Startup)
 to declare eager components and test parity with the shared `StartupManifest`.
@@ -233,4 +233,4 @@ factories and constructors free of startup work.
 
 ---
 
-Source: [docs/migration.md at v4.0.4](https://github.com/kunal26das/startup/blob/v4.0.4/docs/migration.md).
+Source: [docs/migration.md at v4.0.5](https://github.com/kunal26das/startup/blob/v4.0.5/docs/migration.md).

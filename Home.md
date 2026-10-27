@@ -20,7 +20,7 @@ Add the dependency to your shared module's `build.gradle.kts`:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.kunal26das:startup:4.0.4")
+            implementation("io.github.kunal26das:startup:4.0.5")
         }
     }
 }
@@ -41,7 +41,7 @@ The Android artifact exposes `androidx.startup:startup-runtime` as an API depend
 two Android floors that dependency does: **`minSdk` 21** and **`minCompileSdk` 34**.
 The build checks these values against both AARs and the documentation.
 
-Dependency examples use **4.0.4**. See the [changelog](https://github.com/kunal26das/startup/wiki/Changelog) for fixes and the
+Dependency examples use **4.0.5**. See the [changelog](https://github.com/kunal26das/startup/wiki/Changelog) for fixes and the
 [migration guide](https://github.com/kunal26das/startup/wiki/Migration-Guide) for behavior changes when upgrading.
 
 ## Quick start
@@ -273,11 +273,12 @@ library's `StartupException`. See [diagnostics](https://github.com/kunal26das/st
 | Upgrade an existing application | [Migration guide](https://github.com/kunal26das/startup/wiki/Migration-Guide) and [changelog](https://github.com/kunal26das/startup/wiki/Changelog) |
 | Run an example on my platform | [Sample app](https://github.com/kunal26das/startup/wiki/Run-the-Sample) |
 | Build, test, or contribute to this repository | [Contributing](https://github.com/kunal26das/startup/wiki/Contributing) |
+| Plan changes or maintain project agent skills | [Agent workflows](https://github.com/kunal26das/startup/blob/v4.0.5/docs/agent-workflows.md) |
 
 ## License
 
-[Apache-2.0](https://github.com/kunal26das/startup/blob/v4.0.4/LICENSE).
+[Apache-2.0](https://github.com/kunal26das/startup/blob/v4.0.5/LICENSE).
 
 ---
 
-Source: [README.md at v4.0.4](https://github.com/kunal26das/startup/blob/v4.0.4/README.md).
+Source: [README.md at v4.0.5](https://github.com/kunal26das/startup/blob/v4.0.5/README.md).
