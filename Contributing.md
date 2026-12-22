@@ -15,13 +15,13 @@ The repository currently uses:
 | Tool | Version | Setup |
 | --- | --- | --- |
 | JDK | 21 | Install any JDK 21 distribution and set `JAVA_HOME` to it; CI uses Temurin. |
-| Gradle | 9.8.2 | Use the checked-in wrapper. |
-| Kotlin | 2.4.21 | Resolved by Gradle. |
-| Android Gradle Plugin | 9.4.1 | Resolved by Gradle. |
+| Gradle | 9.9.4 | Use the checked-in wrapper. |
+| Kotlin | 2.5.0 | Resolved by Gradle. |
+| Android Gradle Plugin | 9.5.3 | Resolved by Gradle. |
 | Android SDK platform | 37 | Install it and Platform-Tools through the Android SDK Manager. |
 
-Versions come from [the version catalog](https://github.com/kunal26das/startup/blob/v4.0.5/gradle/libs.versions.toml),
-[the wrapper configuration](https://github.com/kunal26das/startup/blob/v4.0.5/gradle/wrapper/gradle-wrapper.properties), and the module build scripts.
+Versions come from [the version catalog](https://github.com/kunal26das/startup/blob/v5.0.0/gradle/libs.versions.toml),
+[the wrapper configuration](https://github.com/kunal26das/startup/blob/v5.0.0/gradle/wrapper/gradle-wrapper.properties), and the module build scripts.
 Set `ANDROID_HOME` to your SDK directory, or add `sdk.dir=/absolute/path/to/your/sdk` to an untracked
 `local.properties` file. The project includes Android modules even when you are working on JVM code.
 Allow network access for the first build to download Gradle, dependencies, and target tooling.
@@ -68,7 +68,6 @@ in both `startup` and `sample`.
 | Kotlin/JS and Kotlin/Wasm | `./gradlew jsNodeTest wasmJsNodeTest` | Gradle-managed JavaScript tooling. |
 | Browser execution | `./gradlew jsBrowserTest wasmJsBrowserTest` | Chrome/Chromium accessible to Karma. |
 | Apple Silicon macOS and iOS simulator | `./gradlew macosArm64Test iosSimulatorArm64Test` | Apple Silicon Mac, Xcode, and an arm64 simulator runtime. |
-| Intel macOS | `./gradlew macosX64Test` | An x86-64 macOS execution environment. |
 | Intel iOS simulator | `./gradlew iosX64Test` | An x86-64 simulator runtime; current installed runtimes may not provide one. |
 | Linux native runtime | `./gradlew linuxX64Test` | Linux x86-64. |
 | Windows native runtime | `.\gradlew.bat mingwX64Test` | Windows x86-64. |
@@ -87,7 +86,7 @@ Linking `linkDebugTestLinuxX64`, `linkDebugTestMingwX64`, or an Apple test binar
 not that its tests executed. Physical-device iOS execution needs device setup and signing beyond
 the simulator helper supplied here.
 
-[CI](https://github.com/kunal26das/startup/blob/v4.0.5/.github/workflows/build.yml) splits verification across macOS, Linux, and Windows. Match the
+[CI](https://github.com/kunal26das/startup/blob/v5.0.0/.github/workflows/build.yml) splits verification across macOS, Linux, and Windows. Match the
 relevant jobs when preparing a pull request; you are not expected to own every host. Include the
 commands you ran and note platforms you could not execute. Reports are under each module's
 `build/reports/tests` directory.
@@ -112,7 +111,7 @@ commands you ran and note platforms you could not execute. Reports are under eac
 
 ## Prepare a contribution
 
-For meaningful behavior, API, or architecture changes, use the [agent workflow guide](https://github.com/kunal26das/startup/blob/v4.0.5/docs/agent-workflows.md)
+For meaningful behavior, API, or architecture changes, use the [agent workflow guide](https://github.com/kunal26das/startup/blob/v5.0.0/docs/agent-workflows.md)
 to capture requirements and verification with OpenSpec. It also covers the project skills, pinned
 Node tooling, and skill evaluations. Small corrections and routine version bumps can proceed directly;
 the workflow adds no approval step to work the user already authorized.
@@ -125,7 +124,7 @@ the workflow adds no approval step to work the user already authorized.
   containment rather than a fresh global log.
 - Document every public declaration with KDoc. Follow the existing convention of one top-level
   Kotlin declaration per file, with the filename matching the declaration. Keep required
-  `expect`/`actual` facade exceptions together as described in [CLAUDE.md](https://github.com/kunal26das/startup/blob/v4.0.5/CLAUDE.md#house-style).
+  `expect`/`actual` facade exceptions together as described in [CLAUDE.md](https://github.com/kunal26das/startup/blob/v5.0.0/CLAUDE.md#house-style).
 - Use KDoc for code documentation; avoid inline comments, block comments, and commented-out code.
   Keep source compilation free of new warnings.
 - Keep sample initializers compatible with AndroidX reflection: public no-argument constructors,
@@ -154,7 +153,7 @@ The validator checks HTML structure, duplicate IDs, local HTML anchors, and HTML
 it does not fetch external links. Keep local URLs relative, or rooted at `/startup/` for deployment.
 Rooted `/startup/` URLs need a preview server mounted at that same path.
 
-[Website CI](https://github.com/kunal26das/startup/blob/v4.0.5/.github/workflows/pages.yml) validates pull requests without publishing them. Changes
+[Website CI](https://github.com/kunal26das/startup/blob/v5.0.0/.github/workflows/pages.yml) validates pull requests without publishing them. Changes
 to `site/`, its validator, or the workflow deploy from `main` after validation. Maintainers can also
 run **Website** manually from the Actions tab with the `main` branch selected. Repository Settings
 → Pages must use **GitHub Actions** as the source. The workflow uploads only `site/` and deploys to
@@ -163,4 +162,4 @@ remain independent of website deployment.
 
 ---
 
-Source: [CONTRIBUTING.md at v4.0.5](https://github.com/kunal26das/startup/blob/v4.0.5/CONTRIBUTING.md).
+Source: [CONTRIBUTING.md at v5.0.0](https://github.com/kunal26das/startup/blob/v5.0.0/CONTRIBUTING.md).

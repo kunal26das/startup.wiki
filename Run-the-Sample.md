@@ -25,7 +25,6 @@ starting an emulator or simulator.
 | JVM | `./gradlew :sample:desktopRun` | Repository setup. |
 | Android | `./gradlew :androidApp:installDebug` | A connected emulator or device running Android API 26 or newer; launch **App Startup sample** afterward. |
 | macOS arm64 | `./gradlew :sample:runDebugExecutableMacosArm64` | Apple Silicon Mac and Xcode. |
-| macOS x86-64 | `./gradlew :sample:runDebugExecutableMacosX64` | Intel Mac and Xcode. |
 | Linux x86-64 | `./gradlew :sample:runDebugExecutableLinuxX64` | Linux x86-64 host. |
 | Windows x86-64 | `.\gradlew.bat :sample:runDebugExecutableMingwX64` | Windows x86-64 host. |
 | Kotlin/JS in Node | `./gradlew :sample:jsNodeRun` | Gradle-managed JavaScript tooling. |
@@ -76,9 +75,6 @@ or device packaging and signing workflow; linking their executables is not a suc
 Use the native-host commands above when that host is available. Cross-linked artifacts can also
 be exercised in a suitable compatibility environment:
 
-- On Apple Silicon, the macOS x86-64 executable can run through installed Rosetta. Link it with
-  `./gradlew :sample:linkDebugExecutableMacosX64`, then run
-  `arch -x86_64 ./sample/build/bin/macosX64/debugExecutable/sample.kexe`.
 - A Docker environment that supports `linux/amd64` can run the Linux executable. After linking
   with `./gradlew :sample:linkDebugExecutableLinuxX64`, run:
 
@@ -130,14 +126,14 @@ than the logged initialization order. Crash reporter names vary by target: `JvmC
 
 | File or directory | What it demonstrates |
 | --- | --- |
-| [SampleStartup.kt](https://github.com/kunal26das/startup/blob/v4.0.5/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/SampleStartup.kt) | The shared manifest and typed component reads. |
-| [AnalyticsInitializer.kt](https://github.com/kunal26das/startup/blob/v4.0.5/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/AnalyticsInitializer.kt) | An initializer written once for every platform. |
-| [CrashReportingInitializer.kt](https://github.com/kunal26das/startup/blob/v4.0.5/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/CrashReportingInitializer.kt) | An `expect` initializer with platform-specific implementations. |
-| [RuntimeInfoInitializer.kt](https://github.com/kunal26das/startup/blob/v4.0.5/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/RuntimeInfoInitializer.kt) | An `expect` initializer extending `BaseInitializer`. |
-| [SampleReport.kt](https://github.com/kunal26das/startup/blob/v4.0.5/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/SampleReport.kt) | The report shared by every entrypoint. |
-| [AndroidManifest.xml](https://github.com/kunal26das/startup/blob/v4.0.5/sample/src/androidMain/AndroidManifest.xml) | Eager discovery through AndroidX's provider. |
-| [androidApp](https://github.com/kunal26das/startup/tree/v4.0.5/androidApp) | The Android application that consumes the sample library. |
-| [consoleMain](https://github.com/kunal26das/startup/tree/v4.0.5/sample/src/consoleMain) and [iosMain](https://github.com/kunal26das/startup/tree/v4.0.5/sample/src/iosMain) | Console and UIKit entrypoints. |
+| [SampleStartup.kt](https://github.com/kunal26das/startup/blob/v5.0.0/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/SampleStartup.kt) | The shared manifest and typed component reads. |
+| [AnalyticsInitializer.kt](https://github.com/kunal26das/startup/blob/v5.0.0/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/AnalyticsInitializer.kt) | An initializer written once for every platform. |
+| [CrashReportingInitializer.kt](https://github.com/kunal26das/startup/blob/v5.0.0/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/CrashReportingInitializer.kt) | An `expect` initializer with platform-specific implementations. |
+| [RuntimeInfoInitializer.kt](https://github.com/kunal26das/startup/blob/v5.0.0/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/RuntimeInfoInitializer.kt) | An `expect` initializer extending `BaseInitializer`. |
+| [SampleReport.kt](https://github.com/kunal26das/startup/blob/v5.0.0/sample/src/commonMain/kotlin/io/github/kunal26das/startup/sample/SampleReport.kt) | The report shared by every entrypoint. |
+| [AndroidManifest.xml](https://github.com/kunal26das/startup/blob/v5.0.0/sample/src/androidMain/AndroidManifest.xml) | Eager discovery through AndroidX's provider. |
+| [androidApp](https://github.com/kunal26das/startup/tree/v5.0.0/androidApp) | The Android application that consumes the sample library. |
+| [consoleMain](https://github.com/kunal26das/startup/tree/v5.0.0/sample/src/consoleMain) and [iosMain](https://github.com/kunal26das/startup/tree/v5.0.0/sample/src/iosMain) | Console and UIKit entrypoints. |
 
 When adding an eager sample component, update both the shared manifest and Android XML. Keep
 initializers constructible through a public no-argument constructor so AndroidX can create them.
@@ -145,4 +141,4 @@ See [Contributing](https://github.com/kunal26das/startup/wiki/Contributing) for 
 
 ---
 
-Source: [sample/README.md at v4.0.5](https://github.com/kunal26das/startup/blob/v4.0.5/sample/README.md).
+Source: [sample/README.md at v5.0.0](https://github.com/kunal26das/startup/blob/v5.0.0/sample/README.md).
